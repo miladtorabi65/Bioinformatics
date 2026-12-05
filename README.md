@@ -1,79 +1,130 @@
-# 🧬 Putative Disease Gene Identification & Drug Repurposing for Steatohepatitis 
-----------
+# Bioinformatics and Network Medicine Projects
 
-👥 Authors: Milad Torabi, Possenti Francesca  
-🔹 Sapienza University, Bioinformatics and Network Medicine  
-📅 January 16, 2025    
+This repository contains two MSc-level network medicine studies that use protein-protein interaction (PPI) networks and gene-disease association (GDA) data to identify putative disease genes and evaluate drug-repurposing opportunities.
 
------------
+## Projects
 
- 📝 Overview:  
-Non-alcoholic steatohepatitis (NASH) is a complex liver disorder characterized by fat accumulation, inflammation, and hepatocellular injury. As the prevalence of NASH rises globally, there is an urgent need to identify putative disease genes and explore potential drug repurposing strategies. This project utilizes network science methods and bioinformatics algorithms to analyze NASH-related genes and repurpose existing drugs as potential therapeutic candidates.
+| Project | Disease | Main methods | Outputs |
+|---|---|---|---|
+| [Renal cell carcinoma](renal-cell-carcinoma/) | Renal cell carcinoma (RCC) | Interactome reconstruction, DIAMOnD, DiaBLE, Random Walk with Restart, cross-validation, enrichment analysis, DGIdb and clinical-trial screening | Ranked putative genes, algorithm comparisons, enrichment overlap, network plots and drug candidates |
+| [Steatohepatitis](steatohepatitis/) | Non-alcoholic steatohepatitis / NASH | Interactome reconstruction, DIAMOnD, DIAble and diffusion-based network ranking | Putative-gene lists and Cytoscape diffusion results |
 
-----------
+## Repository structure
 
-🚀 Our goal: Identify putative disease genes & explore drug repurposing using network-based algorithms.
+```text
+.
+├── README.md
+├── renal-cell-carcinoma/
+│   ├── renal_cell_carcinoma_analysis.ipynb
+│   ├── README.md
+│   ├── Report.pdf
+│   └── results/
+└── steatohepatitis/
+    ├── Main - Project.ipynb
+    ├── DIAble.py
+    ├── README.md
+    ├── Report.pdf
+    └── Results/
+```
 
-🎯 Project Objectives  
-🔬 Disease Gene Identification:  
-- Identify putative disease-associated genes using PPI network analysis.   
-- Utilize network-based algorithms (DIAMOnD, DIAble, Diffusion) to identify key genes related to NASH.    
-- Integrate multi-omics data (proteomics and genomics) to explore disease mechanisms.    
-- Implement drug repurposing strategies by screening approved drugs against the identified genes.   
-- Provide insights into novel therapeutic avenues for NASH treatment.  
+## Methods
 
-💊 Drug Repurposing Approach:  
-- Screen FDA-approved drugs  
-- Identify potential therapeutic candidates
-- Accelerate the drug discovery process
+Both projects follow the same general network-medicine workflow:
 
---------------
+1. Collect disease-associated genes from curated GDA sources.
+2. Download human PPI data and construct a filtered interactome.
+3. Extract the largest connected component for downstream analysis.
+4. Apply seed-based or diffusion-based network algorithms to prioritize genes.
+5. Compare candidate rankings and assess reproducibility or enrichment.
+6. Map prioritized genes to known drug targets and assess repurposing candidates.
 
-## 📚 **Project Structure**
-📂 Project Root  
-├── [📘 Report.pdf](https://github.com/miladtorabi65/Bioinformatics/blob/e750aa27a3cf19bca15b19af56f093618ade8f3d/Report.pdf)  
-├── [📄 README.md (This File)](README.md)    
-├── [📒 Results Folder](https://github.com/miladtorabi65/Bioinformatics/tree/5e1ce66b01bfeb4cd1691e518eb437e0a2156f86/Results)  
-└── [📒 Main - Project.ipynb (Jupyter Notebook)](https://github.com/miladtorabi65/Bioinformatics/blob/206abe814867b80ff826a8ed58727c8517c760e1/Main%20-%20Project.ipynb)    
+### Renal cell carcinoma
 
-----------------
+The RCC notebook reconstructs a disease-specific interactome and compares several network-based ranking methods using cross-validation. It also:
 
-🛠 Methodology & Workflow:   
+- reports precision, recall, F1 score and accuracy across algorithm thresholds;
+- generates degree and betweenness network plots;
+- performs functional and pathway-overlap analysis;
+- ranks drugs that target the leading putative RCC genes;
+- provides links for checking relevant ClinicalTrials.gov studies.
 
-📥 Step 1: Data Collection  
-- Protein-Protein Interaction (PPI) Network: Retrieved from BioGRID database.  
-- Gene-Disease Associations (GDAs): Extracted from DisGeNET (Disease Code: C2711227).  
+Open [the RCC notebook](renal-cell-carcinoma/Bioinformatics_Network_Medicine_Final_Project_Putative_disease_gene_identification_and_drug_repurposing_for_Renal_cell_carcinoma.ipynb) for the complete analysis. The result tables and figures are stored in [renal-cell-carcinoma/results](renal-cell-carcinoma/results/).
 
-🕸 Step 2: Network Construction & Analysis  
-- Built PPI network from BioGRID interactome.  
-- Filtered data to include only human physical interactions.  
-- Identified the largest connected component (LCC) within the network.  
+### Steatohepatitis
 
-🧪 Step 3: Disease Gene Identification  
-- Applied DIAMOnD, DIAble, and Diffusion algorithms to identify putative disease genes.  
-- Prioritized genes based on their connectivity and biological relevance.  
+The NASH project builds a filtered human PPI network from BioGRID and starts with NASH-associated seeds from DisGeNET. It compares candidate gene lists produced by DIAMOnD, DIAble and diffusion at multiple thresholds. The standalone [DIAble.py](steatohepatitis/DIAble.py) module contains the DIAble implementation used in the notebook.
 
-💊 Step 4: Drug Repurposing  
-- Mapped identified genes to known drug-target interactions.   
-- Screened FDA-approved drugs for potential efficacy against NASH-related pathways.   
+Open [the NASH notebook](steatohepatitis/Main%20-%20Project.ipynb) for the complete workflow and [steatohepatitis/Results](steatohepatitis/Results/) for generated gene lists.
 
-🏗 Tech Stack & Tools
-🖥 Programming Language: Python  
-📚 Libraries: pandas, numpy, networkx, matplotlib, seaborn  
-🗄 Databases: BioGRID and DisGeNET databases for gene and interaction data  
-📊 Algorithms: DIAMOnD, DIAble, Diffusion(Graph-based algorithms for network analysis)  
+## Software requirements
 
-📊 Results & Insights  
-✔ Identified key genes potentially involved in NASH pathogenesis.  
-✔ Mapped existing drugs for repurposing  
-✔ Contributed to advancing bioinformatics-driven approaches for liver disease research  
+The notebooks were developed in Python and Jupyter. A typical environment includes:
 
-🔍 Potential Impact:  
-🚀 Accelerates drug discovery  
-🩺 Provides therapeutic targets  
-🔬 Advances precision medicine for NASH  
+- Python 3.9 or newer
+- Jupyter Notebook or JupyterLab
+- `pandas`
+- `numpy`
+- `scipy`
+- `networkx`
+- `scikit-learn`
+- `matplotlib`
+- `seaborn`
+- `requests`
 
-🔮 Future Work  
-- Expand datasets with multi-omics data  
-- Validate findings via experimental studies  
-- Incorporate deep learning for better gene-disease association predictions  
+Install the main dependencies with:
+
+```bash
+python -m pip install notebook pandas numpy scipy networkx scikit-learn matplotlib seaborn requests
+```
+
+Some notebooks also use optional packages or download data through external APIs. Package names and imports should be checked in the relevant notebook before running it on a fresh environment.
+
+## Running the projects
+
+Clone the repository and start Jupyter from the repository root:
+
+```bash
+git clone <repository-url>
+cd bioinformatics-and-networked-medicine
+jupyter notebook
+```
+
+Then open:
+
+- `renal-cell-carcinoma/Bioinformatics_Network_Medicine_Final_Project_Putative_disease_gene_identification_and_drug_repurposing_for_Renal_cell_carcinoma.ipynb`
+- `steatohepatitis/Main - Project.ipynb`
+
+Run the notebook cells from top to bottom. Update local file paths and external download endpoints if the source datasets are no longer available at the paths configured in the notebooks.
+
+For standalone DIAble execution in the steatohepatitis project, use the command documented by the script:
+
+```bash
+cd steatohepatitis
+python DIAble.py <network_file> <seed_file> <n> [alpha] [outfile_name]
+```
+
+The network file must contain an interaction pair in the first two columns, and the seed file must contain one seed gene per row.
+
+## Data sources
+
+Depending on the project and analysis stage, the notebooks use data from:
+
+- BioGRID
+- DisGeNET
+- DISEASES
+- DGIdb
+- Enrichr
+- ClinicalTrials.gov
+
+The notebooks demonstrate research workflows and repurposing hypotheses. Generated rankings are not clinical recommendations and should be validated experimentally and clinically before use.
+
+## Reports
+
+Detailed methods and discussion are available in:
+
+- [Renal cell carcinoma report](renal-cell-carcinoma/Report.pdf)
+- [Steatohepatitis report](steatohepatitis/Report.pdf)
+
+## License
+
+Add a license file before distributing or reusing this repository. If the repository is intended for academic use, include the dataset and third-party-service terms applicable to your source data.
